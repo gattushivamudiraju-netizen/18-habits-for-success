@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>18 Habits for Success</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;800&family=Noto+Sans+Telugu:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#131210);--ink:light-dark(#1c1a17,#f3efe8);--mut:light-dark(#5b554d,#b8b0a5);
+--sun:light-dark(#ff9f1c,#e88c10);--sunk:#1c1a17;--teal:light-dark(#0b6e69,#45c4b8);--tealbg:light-dark(#e3f3f1,#13302d);
+--soft:light-dark(#f5f3f0,#1e1c1a);--line:light-dark(#e5e0d8,#302c28);--red:light-dark(#d6402b,#ff7a63)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Outfit,system-ui,sans-serif;overflow-x:clip}
+[lang=te]{font-family:"Noto Sans Telugu",Outfit,sans-serif;line-height:1.85}
+a{color:var(--teal)}
+h1,h2,h3{line-height:1.08;margin:0}
+h1{font-size:clamp(32px,7vw,50px);font-weight:800}
+h2{font-size:clamp(22px,4.5vw,28px);font-weight:800}
+h3{font-size:19px;font-weight:600}
+p{margin:.5em 0}
+.wrap{max-width:760px;margin:0 auto;padding-inline:max(16px,env(safe-area-inset-left,0px))}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:4px;align-items:center;height:58px}
+nav b{font-weight:800;margin-right:auto;font-size:19px}
+nav a{display:flex;align-items:center;min-height:44px;padding:0 14px;border-radius:22px;text-decoration:none;color:var(--ink);font-weight:500}
+nav a[aria-current=page]{background:var(--ink);color:var(--bg)}
+.band{background:var(--sun);color:var(--sunk);position:relative;overflow:hidden}
+.band .wrap{position:relative;padding-block:28px 30px}
+.sunart{position:absolute;right:-70px;top:-60px;width:300px;height:300px;opacity:.55;pointer-events:none}
+.hero{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.hero>div{flex:1 1 220px}
+.ring{width:132px;height:132px;flex:none}
+.ring text{font:800 30px Outfit,sans-serif;fill:var(--sunk)}
+.ring .s{font:500 13px Outfit,sans-serif}
+.date{font-weight:500;opacity:.85}
+section{padding-block:22px}
+.list{display:grid;gap:10px;margin-top:14px}
+.chk{display:flex;gap:14px;align-items:center;width:100%;text-align:left;font:inherit;color:inherit;background:var(--soft);border:2px solid transparent;border-radius:16px;padding:14px 16px;cursor:pointer;min-height:64px}
+.chk:focus-visible,button:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.box{flex:none;width:30px;height:30px;border-radius:9px;border:2.5px solid var(--mut);display:grid;place-items:center}
+.chk[aria-pressed=true]{border-color:var(--teal);background:var(--tealbg)}
+.chk[aria-pressed=true] .box{background:var(--teal);border-color:var(--teal)}
+.chk[aria-pressed=true] .box::after{content:"";width:9px;height:15px;border:solid var(--bg);border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-2px)}
+.chk .t{flex:1}
+.chk small,.muted{color:var(--mut);font-size:15px}
+.chk .st{flex:none;text-align:right;font-weight:600;font-size:15px;color:var(--red)}
+.chk .st span{display:block;font-weight:400;color:var(--mut);font-size:13px}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:14px}
+.week div{text-align:center;font-size:13px;color:var(--mut)}
+.week i{display:block;height:46px;border-radius:10px;background:var(--soft);margin-bottom:4px;position:relative;overflow:hidden}
+.week i b{position:absolute;inset:auto 0 0 0;background:var(--teal)}
+.week .now{color:var(--ink);font-weight:600}
+.card{display:block;background:var(--soft);border-radius:18px;padding:18px;text-decoration:none;color:inherit}
+.card.dark{background:var(--ink);color:var(--bg)}
+.card.dark .muted{color:inherit;opacity:.75}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:22px;border:2px solid var(--ink);background:transparent;color:var(--ink);font:600 16px Outfit,sans-serif;cursor:pointer;text-decoration:none}
+.btn.on{background:var(--teal);border-color:var(--teal);color:var(--bg)}
+.btn.solid{background:var(--ink);color:var(--bg)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.part{margin-top:26px}
+.part h2{display:flex;gap:10px;align-items:baseline}
+.part h2 span{font-size:15px;font-weight:500;color:var(--mut)}
+.ch{display:flex;gap:14px;align-items:center;padding:14px 4px;border-bottom:1px solid var(--line);text-decoration:none;color:inherit;min-height:64px}
+.ch .n{flex:none;width:44px;height:44px;border-radius:50%;background:var(--sun);color:var(--sunk);display:grid;place-items:center;font-weight:800;font-size:18px}
+.ch .n.trk{background:var(--teal);color:var(--bg)}
+.ch div{flex:1}
+.ch small{display:block;color:var(--mut);font-size:15px}
+.steps{counter-reset:s;list-style:none;padding:0;margin:12px 0 0;display:grid;gap:10px}
+.steps li{counter-increment:s;display:flex;gap:12px;background:var(--soft);border-radius:14px;padding:12px 14px}
+.steps li::before{content:counter(s);flex:none;width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-weight:600;font-size:15px}
+.chap .band .wrap{padding-block:24px 26px}
+.kicker{font-weight:500;opacity:.85;margin-bottom:8px}
+.big{font-size:20px;font-weight:500;margin-top:12px}
+.lbl{font-size:15px;font-weight:600;color:var(--teal);margin:0 0 6px}
+.story{border-left:4px solid var(--sun);padding:4px 0 4px 16px}
+.te{background:var(--tealbg);border-radius:18px;padding:16px 18px}
+.te .lbl{font-family:"Noto Sans Telugu",Outfit,sans-serif}
+.words{width:100%;border-collapse:collapse;margin-top:6px}
+.words td{padding:10px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+.words td:first-child{font-weight:600;width:40%}
+textarea{width:100%;min-height:120px;font:16px/1.5 Outfit,sans-serif;color:var(--ink);background:var(--soft);border:2px solid var(--line);border-radius:14px;padding:12px}
+.saved{font-size:14px;color:var(--mut);min-height:1.4em}
+.pn{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.pn a{display:block;padding:14px;border-radius:14px;background:var(--soft);text-decoration:none;color:inherit;min-height:44px}
+.pn a:last-child{text-align:right}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.stats div{background:var(--soft);border-radius:16px;padding:14px}
+.stats b{display:block;font-size:clamp(28px,7vw,40px);font-weight:800;line-height:1.1}
+.stats span{font-size:14px;color:var(--mut)}
+.grid{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:4px;margin-top:8px}
+.grid i{aspect-ratio:1;border-radius:4px;background:var(--soft);border:1px solid var(--line)}
+.grid i.y{background:var(--teal);border-color:var(--teal)}
+.grid i.t{outline:2px solid var(--sun);outline-offset:1px}
+.hab{padding:16px 0;border-bottom:1px solid var(--line)}
+.hab .row{justify-content:space-between}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:14px;max-width:min(92vw,420px);z-index:9;font-size:15px}
+.toast[hidden]{display:none}
+.empty{background:var(--soft);border-radius:16px;padding:18px;margin-top:14px}
+@media (max-width:480px){nav b{display:none}nav .wrap{justify-content:center}nav a{padding:0 12px}.chk .st span{display:none}}
+@media (prefers-reduced-motion:no-preference){.chk,.btn{transition:background .15s,border-color .15s}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><b>18 Habits</b><a href="#today" id="n-today">Today</a><a href="#book" id="n-book">Book</a><a href="#progress" id="n-progress">Progress</a></div></nav>
+<main id="app"><div class="wrap"><p>Loading your habits…</p></div></main>
+<div class="toast" id="toast" hidden></div>
+<script>
+{
+const PARTS=["Look after yourself","Get the right things done","Grow with people"];
+const H=[
+{n:1,p:0,title:"Sleep on a schedule",line:"Go to bed and wake up at the same time every day.",
+concept:"Your brain does its cleaning and learning while you sleep. When you sleep at a different time every night, your body never knows when to rest, so you feel tired even after many hours in bed. A fixed time, even on Sundays, sets your body clock. With a steady seven to eight hours, your mood is better, your memory is sharper and you make fewer bad decisions.",
+story:"Ravi used to watch videos until 1 am and then rush to college half asleep. He set a phone alarm for 10:30 pm that said \"Charge the phone outside the room\". After two weeks he was falling asleep before 11 and waking at 6 without an alarm. His marks went up because he could finally concentrate in class.",
+acts:["Choose one bedtime and one wake-up time. Write them down.","Put your phone to charge outside the bedroom, or across the room.","No screens for the last 30 minutes. Read, stretch or talk instead.","Get morning sunlight for 5 minutes soon after you wake up."],
+check:"Slept and woke at my set times",reflect:"What usually keeps me awake late, and what is one thing I can change tonight?",
+te:"ప్రతి రోజు ఒకే సమయానికి నిద్రపోండి, ఒకే సమయానికి లేవండి. మంచి నిద్ర ఉంటేనే మెదడు బాగా పని చేస్తుంది, మంచి నిర్ణయాలు తీసుకుంటాం.",
+words:[["schedule","సమయ పట్టిక"],["rested","విశ్రాంతి పొందిన"],["concentrate","దృష్టి పెట్టు"]]},
+{n:2,p:0,title:"Move every day",line:"Twenty minutes of movement gives energy to the whole day.",
+concept:"Your body was made to move, not to sit for ten hours. Walking, yoga, cycling, dancing or playing a sport all count. Movement sends more blood and oxygen to the brain, lowers stress and helps you sleep. You do not need a gym. The best exercise is the one you will actually do, so start small and make it part of your normal day.",
+story:"Priya felt tired every afternoon at her office job. She started taking a 20-minute walk after lunch with a colleague. Within a month the afternoon tiredness was gone, and the walk became the time when she had her best ideas.",
+acts:["Walk for 20 minutes. Take the stairs instead of the lift.","Stand up and stretch for one minute every hour you sit.","Pick one activity you enjoy and do it three times this week.","Lay out your shoes or yoga mat the night before."],
+check:"Moved my body for 20 minutes",reflect:"Which kind of movement do I enjoy most, and when in my day can it fit?",
+te:"రోజూ కనీసం 20 నిమిషాలు శరీరాన్ని కదిలించండి, నడక, యోగా, ఆట ఏదైనా సరే. శరీరం ఆరోగ్యంగా ఉంటే మనసుకు శక్తి, ఉత్సాహం వస్తాయి.",
+words:[["energy","శక్తి"],["stretch","సాగదీయడం"],["colleague","సహోద్యోగి"]]},
+{n:3,p:0,title:"Pause before you react",line:"Between what happens and what you do, take a breath.",
+concept:"When someone is rude or something goes wrong, the angry part of the brain wants to answer at once. Most words we regret were said in those first few seconds. A short pause lets the thinking part of the brain catch up. You cannot always control what happens to you, but you can choose your answer. People trust and respect someone who stays calm.",
+story:"Arjun's manager criticised his report in front of the team. He felt his face get hot and wanted to argue. Instead he took three slow breaths and said, \"Thank you, can we look at it together after the meeting?\" Later the manager explained the real problem, and Arjun fixed it in an hour.",
+acts:["When you feel angry, take three slow breaths before you speak.","Wait 10 minutes before replying to an upsetting message.","Name the feeling in your head: \"I am feeling angry\".","Ask a question first: \"What do you mean?\" before you defend yourself."],
+check:"Paused before reacting today",reflect:"When did I react too fast recently? What would a calm answer have sounded like?",
+te:"కోపం లేదా బాధ వచ్చినప్పుడు వెంటనే మాట్లాడకండి. మూడు సార్లు లోతుగా శ్వాస తీసుకుని, ఆలోచించి తర్వాత స్పందించండి.",
+words:[["react","వెంటనే స్పందించు"],["calm","ప్రశాంతంగా"],["regret","పశ్చాత్తాపపడు"]]},
+{n:4,p:0,title:"Start the day with thanks",line:"Notice what is going well before you chase what is missing.",
+concept:"The mind naturally looks for problems; it is how our ancestors stayed safe. But if you only see what is wrong, you feel poor even when you have a lot. Writing down what you are thankful for trains your mind to notice the good. People who do this feel happier, sleep better and are kinder to others. It also gives you a calm, confident start before the day gets busy.",
+story:"Lakshmi was stressed about exams and felt everything was going badly. Her sister suggested writing three good things each morning. Some days it was only \"hot tea\" and \"my mother called\". After a few weeks she noticed she worried less and studied with a clearer head.",
+acts:["Write three things you are thankful for each morning. Be specific.","Thank one person today, by message or face to face, and say why.","At dinner, share one good thing that happened today.","When you complain, add one thing that is going well."],
+check:"Wrote three things I am thankful for",reflect:"Who has helped me that I have never properly thanked?",
+te:"ప్రతి ఉదయం మీకు కృతజ్ఞత ఉన్న మూడు విషయాలు రాయండి. ఉన్నదాన్ని గమనిస్తే మనసు సానుకూలంగా, ధైర్యంగా మారుతుంది.",
+words:[["grateful","కృతజ్ఞతతో ఉన్న"],["notice","గమనించు"],["specific","స్పష్టమైన, నిర్దిష్టమైన"]]},
+{n:5,p:0,title:"Keep your space ready",line:"A clear desk makes it easier to start.",
+concept:"Every object out of place is a small message to your brain: \"something is not finished\". A messy room or bag steals time, because you search for things, and it steals energy, because the mess makes starting feel harder. You do not need a perfect home. You need a place for important things and a few minutes each day to put them back. Then your space helps you instead of slowing you down.",
+story:"Kiran lost his keys, his ID card or his charger almost every week and was often late. He fixed one small bowl by the door for keys and ID, and spent five minutes every night tidying his desk. He stopped being late, and studying at the clean desk felt easier.",
+acts:["Spend 5 minutes tidying your desk or room before bed.","Give your keys, wallet and charger one fixed place.","Clean as you go: wash the cup right after you use it.","Pack your bag for tomorrow tonight."],
+check:"Tidied my space for 5 minutes",reflect:"Which space in my life most needs order: my desk, my bag, my phone or my room?",
+te:"మీ గది, బల్ల, బ్యాగ్ శుభ్రంగా, సిద్ధంగా ఉంచుకోండి. వస్తువులు వెతకడంలో సమయం పోదు, పని మొదలుపెట్టడం సులభం అవుతుంది.",
+words:[["clutter","చిందరవందర వస్తువులు"],["tidy","చక్కగా సర్దిన"],["fixed place","ఒక స్థిరమైన చోటు"]]},
+{n:6,p:0,title:"Keep small promises to yourself",line:"Self-trust is built one kept promise at a time.",
+concept:"We keep promises to others but break promises to ourselves all the time: \"I will start on Monday\". Each broken promise teaches you that your own words do not matter. The fix is to make promises so small that you can always keep them, and then keep them. Ten push-ups, one page, one glass of water. Each kept promise is a vote for the person you want to become.",
+story:"Sneha wanted to learn to draw but never started, because she planned to draw for two hours a day. She changed her promise to \"draw for 5 minutes after dinner\". She has not missed a day in two months, and most days she draws for much longer than five minutes.",
+acts:["Make one promise to yourself today that takes less than 5 minutes.","Write it down and tick it when it is done.","Never say \"I will start tomorrow\". Do the smallest version now.","When it becomes easy, make the promise a little bigger."],
+check:"Kept my small promise to myself",reflect:"Which promise to myself have I broken most often? What is a smaller version I can keep?",
+te:"మీకు మీరు చిన్న మాట ఇచ్చి, దాన్ని తప్పకుండా నిలబెట్టుకోండి. ప్రతి చిన్న విజయం మీ మీద మీకు నమ్మకాన్ని పెంచుతుంది.",
+words:[["promise","మాట, వాగ్దానం"],["trust","నమ్మకం"],["keep a promise","మాట నిలబెట్టుకోవడం"]]},
+{n:7,p:1,title:"Plan tomorrow tonight",line:"Know your three most important tasks before you sleep.",
+concept:"When you wake up without a plan, the day decides for you: messages, calls and small jobs fill every hour. Spending ten minutes the night before to choose what matters gives your morning a direction. Keep the list short. Three important tasks are better than a list of fifteen that you never finish. Your mind also relaxes at night because it is not trying to remember everything.",
+story:"Rahul ran a small mobile shop and always felt busy but never finished his important work, like ordering stock. Every night he started writing three tasks on a card. The first one was always the most important. His stock problems stopped and he finally found time to start online sales.",
+acts:["Before bed, write the three most important tasks for tomorrow.","Put the most important one first.","Check your calendar for tomorrow's meetings and times.","In the morning, read your list before you open any app."],
+check:"Wrote my top three tasks for tomorrow",reflect:"What are the three things that would make tomorrow a good day?",
+te:"రాత్రి పడుకునే ముందు రేపటి ముఖ్యమైన మూడు పనులు రాసుకోండి. ఉదయం ఏం చేయాలో తెలిస్తే సమయం వృథా కాదు.",
+words:[["plan","ప్రణాళిక"],["priority","ప్రాధాన్యత"],["task","పని"]]},
+{n:8,p:1,title:"Do the hard task first",line:"Your best energy belongs to your most important work.",
+concept:"Most people start with easy jobs because they feel good, and leave the hard task for later. By evening they are tired, and the hard task moves to tomorrow again. Your willpower and focus are strongest early in the day. If you spend them on the one task you are avoiding, the rest of the day feels light, and you finish knowing that the important work is done.",
+story:"Meena had to prepare a presentation for a client but kept answering emails first. One week she decided to work on the presentation for the first hour of every morning, before opening email. She finished three days early and had time to practise it twice.",
+acts:["Look at your list and find the task you most want to avoid.","Do it first, before email, social media or small jobs.","If it is big, do only the first 25 minutes of it.","Notice how you feel when it is done, and remember that feeling."],
+check:"Did my hardest task first",reflect:"Which task have I been avoiding, and what is the very first step of it?",
+te:"రోజులో అత్యంత కష్టమైన, ముఖ్యమైన పనిని మొదట చేయండి. ఉదయం శక్తి ఎక్కువగా ఉంటుంది, ఆ పని అయిపోతే మిగతా రోజు తేలికగా ఉంటుంది.",
+words:[["avoid","తప్పించుకోవడం"],["willpower","సంకల్ప బలం"],["delay","ఆలస్యం చేయు"]]},
+{n:9,p:1,title:"Protect your focus",line:"Attention is your most valuable resource. Guard it.",
+concept:"Every time your phone buzzes, your attention breaks, and it can take many minutes to fully return. A day full of small breaks feels busy but produces little. Deep, focused work is where real progress happens: learning, building, creating. You protect it by removing distractions before you start, not by fighting them with willpower while they are in front of you.",
+story:"Suresh was preparing for a government exam but kept checking his phone. He bought a cheap timer, kept his phone in another room and studied in 25-minute blocks with 5-minute breaks. He was surprised to find he covered in two hours what used to take a whole day.",
+acts:["Work in 25-minute blocks with a 5-minute break after each.","Put your phone in another room or switch on Do Not Disturb.","Turn off notifications for apps you do not need.","Keep only one tab or one book open for the task."],
+check:"Did at least one focused block, phone away",reflect:"What distracts me most, and how can I remove it before I start working?",
+te:"పని చేసేటప్పుడు ఫోన్ దూరంగా పెట్టి, 25 నిమిషాలు ఒకే పని మీద దృష్టి పెట్టండి. మీ దృష్టి మీ అతి విలువైన సంపద.",
+words:[["focus","దృష్టి"],["distraction","దృష్టి మళ్ళించేది"],["resource","వనరు, సంపద"]]},
+{n:10,p:1,title:"Finish before you start new",line:"One finished task is worth more than ten half-done ones.",
+concept:"Starting is exciting; finishing is hard. Many people have many projects at 70 percent: a course half watched, a book half read, a business idea half built. Half-done work gives no result and still sits in your mind. Choose fewer things and take each one to the end. Finishing builds skill, confidence and a reputation as someone who delivers.",
+story:"Anjali had started four online courses and finished none. She stopped buying new ones and decided to finish the most useful course first, 20 minutes a day. In five weeks she had a certificate, added it to her CV, and got her first interview call.",
+acts:["List everything you have started but not finished.","Choose one to finish and pause or drop the rest.","Before starting something new, ask: \"What will I finish first?\"","Do the last 10 percent: send it, submit it, publish it."],
+check:"Moved one unfinished thing closer to done",reflect:"Which half-finished project would make the biggest difference if I completed it?",
+te:"కొత్త పని మొదలుపెట్టే ముందు పాత పని పూర్తి చేయండి. సగం చేసిన పది పనుల కంటే పూర్తి చేసిన ఒక పని ఎక్కువ విలువైనది.",
+words:[["finish","పూర్తి చేయు"],["half-done","సగం చేసిన"],["deliver","అందించు, పూర్తి చేసి ఇవ్వు"]]},
+{n:11,p:1,title:"Write your goal, check it weekly",line:"A clear goal you look at often pulls you forward.",
+concept:"A goal in your head is a wish. A goal on paper, with a date, becomes a plan. Write what you want, why you want it and by when. Then once a week, look at it and ask: did my week move me closer? This short weekly check stops you from being busy with the wrong things, and lets you change your plan early when it is not working.",
+story:"Vikram wanted to \"get better at English\" for years. He wrote a clear goal: \"Speak in English for a 10-minute interview by June\". Every Sunday he checked his progress and planned three speaking practices for the week. By May he passed a mock interview with his friend.",
+acts:["Write one goal: what, why and by what date.","Break it into this month's step and this week's step.","Every Sunday, spend 15 minutes on review: what worked, what did not.","Keep the goal somewhere you see daily, like your phone wallpaper."],
+check:"Looked at my goal today",reflect:"If one year from now my life is better, what exactly has changed?",
+te:"మీ పెద్ద లక్ష్యాన్ని కాగితం మీద స్పష్టంగా, తేదీతో రాయండి. ప్రతి ఆదివారం దాన్ని చదివి, ఈ వారం ఎంత దగ్గరయ్యారో చూసుకోండి.",
+words:[["goal","లక్ష్యం"],["review","సమీక్ష"],["progress","పురోగతి"]]},
+{n:12,p:1,title:"Save before you spend",line:"Put money aside first, then live on the rest.",
+concept:"Most people spend first and save what is left, and usually nothing is left. Reverse the order. When money comes in, move a fixed part, even five or ten percent, into savings before anything else. Small amounts grow over time and give you safety for emergencies and freedom to take chances. Knowing where your money goes is the first step to controlling it.",
+story:"Divya earned a modest salary and was always short at the end of the month. She set up an automatic transfer of 10 percent to a separate savings account on salary day. She hardly noticed the difference, and after a year she had enough to pay for a course without a loan.",
+acts:["Decide a fixed percentage to save, even 5 percent to start.","Move it to a separate account on the day money arrives.","Write down every expense for one week to see where money goes.","Before buying something non-essential, wait 24 hours."],
+check:"Tracked my spending today",reflect:"Which spending gives me little real value, and where could that money do more?",
+te:"డబ్బు వచ్చిన వెంటనే కొంత భాగం పొదుపు చేయండి, మిగిలినదే ఖర్చు పెట్టండి. చిన్న పొదుపు కూడా కాలంతో పెద్ద భద్రతగా మారుతుంది.",
+words:[["save","పొదుపు చేయు"],["expense","ఖర్చు"],["emergency","అత్యవసర పరిస్థితి"]]},
+{n:13,p:2,title:"Learn a little every day",line:"Fifteen minutes a day adds up to a new life in a year.",
+concept:"The world changes fast, and the people who keep learning keep growing. You do not need hours. Fifteen minutes a day is more than 90 hours in a year, enough to learn the basics of a language, a tool or a subject. Read, listen, watch and then use what you learned. Learning that you apply stays with you; learning you only collect is soon forgotten.",
+story:"Manoj worked as a delivery driver and listened to short English lessons on his phone between orders. He wrote five new words in a notebook every evening and used them in sentences. After a year he got a job as a customer support executive with better pay.",
+acts:["Read 10 pages or study for 15 minutes every day.","Learn five new English words and use each in a sentence.","Teach one thing you learned to someone else.","Replace 15 minutes of scrolling with a lesson or a book."],
+check:"Learned something new for 15 minutes",reflect:"What one skill, if I learned it this year, would open the most doors for me?",
+te:"ప్రతి రోజు కనీసం 15 నిమిషాలు ఏదైనా కొత్తది నేర్చుకోండి, పుస్తకం, ఇంగ్లీష్ పదాలు లేదా కొత్త నైపుణ్యం. రోజూ కొంచెం నేర్చుకుంటే ఒక ఏడాదిలో చాలా మారిపోతారు.",
+words:[["knowledge","జ్ఞానం"],["skill","నైపుణ్యం"],["apply","ఉపయోగించు, అమలు చేయు"]]},
+{n:14,p:2,title:"Practise the weak part",line:"Growth happens where it feels difficult.",
+concept:"Most people practise what they are already good at, because it feels nice. Real improvement comes from finding your weakest part and working on it on purpose, slowly and with full attention. A cricketer who struggles with short balls practises short balls. If speaking English is hard for you, practise speaking, not only reading. It feels uncomfortable, and that feeling means you are growing.",
+story:"Kavya could read English well but froze when she had to speak. Instead of reading more, she recorded herself speaking for two minutes every day about her day, listened back and noted one mistake to fix. After a month she spoke much more smoothly in class.",
+acts:["Name the weakest part of a skill you care about.","Practise only that part for 15 minutes, slowly and carefully.","Record yourself or ask someone to watch, so you can see mistakes.","Repeat until it feels easy, then find the next weak part."],
+check:"Practised my weak part on purpose",reflect:"What is the part of my work or study that I avoid because I am not good at it?",
+te:"మీకు బాగా వచ్చిన దాన్ని కాదు, కష్టంగా ఉన్న భాగాన్నే ప్రత్యేకంగా సాధన చేయండి. బలహీనతను సాధన చేస్తేనే నిజమైన ఎదుగుదల వస్తుంది.",
+words:[["practise","సాధన చేయు"],["weak","బలహీనమైన"],["on purpose","కావాలనే, ఉద్దేశపూర్వకంగా"]]},
+{n:15,p:2,title:"Turn mistakes into lessons",line:"A mistake you learn from is not a failure.",
+concept:"Everyone makes mistakes. Successful people are not the ones who never fail; they are the ones who look at what went wrong without blaming themselves or others, and change something. Ask three simple questions: What happened? What did I learn? What will I do differently next time? A short daily review turns every bad day into useful experience.",
+story:"Ramesh lost an important customer because he forgot to call back. Instead of feeling bad all week, he wrote: \"I had no system for follow-ups. Next time I will add every call-back to my phone calendar at once.\" He never missed a follow-up again.",
+acts:["Each evening, write one thing that went well and one that did not.","For the mistake, write what you will do differently.","Say \"I made a mistake\" instead of hiding it or blaming others.","Look at old mistakes once a month and notice how you have grown."],
+check:"Wrote my daily review",reflect:"What is one mistake from my past that taught me something valuable?",
+te:"తప్పు జరిగితే మిమ్మల్ని మీరు నిందించుకోకండి. ఏం జరిగింది, దీని నుంచి ఏం నేర్చుకున్నాను, తర్వాత ఏం మారుస్తాను అని రాసుకోండి.",
+words:[["mistake","తప్పు"],["lesson","పాఠం"],["blame","నిందించు"]]},
+{n:16,p:2,title:"Listen to understand",line:"People open up to those who truly listen.",
+concept:"In most conversations, we are not really listening; we are waiting for our turn to speak. Good listening means giving full attention, not interrupting and checking that you understood. It is rare, so people remember it. Listening well makes friends, solves problems faster at work and helps you learn, because you hear what others actually know.",
+story:"Swathi was a team leader whose team rarely shared problems with her. She started a new rule for herself: in every talk, let the other person finish, then repeat back what she heard before giving advice. Within weeks her team began bringing problems to her early, while they were still small.",
+acts:["Put your phone away and look at the person speaking.","Do not interrupt. Wait until they finish.","Repeat back: \"So you are saying...\" to check you understood.","Ask one more question before you give your opinion."],
+check:"Listened fully in one conversation",reflect:"Who in my life do I usually not listen to properly? What might they be trying to tell me?",
+te:"ఎవరైనా మాట్లాడుతుంటే మధ్యలో ఆపకుండా పూర్తిగా వినండి. వాళ్ళు చెప్పింది మీ మాటల్లో మళ్ళీ చెప్పి, సరిగ్గా అర్థమైందో లేదో చూసుకోండి.",
+words:[["listen","వినడం"],["interrupt","మధ్యలో అడ్డుపడు"],["understand","అర్థం చేసుకో"]]},
+{n:17,p:2,title:"Ask for feedback",line:"Other people can see what you cannot.",
+concept:"We all have blind spots: habits and mistakes that others notice but we do not. Asking for honest feedback is the fastest way to find them. It takes courage, because the answer may hurt. Ask a specific question, listen without defending yourself, and say thank you. You do not have to accept every opinion, but you will hear ideas that would take years to discover alone.",
+story:"Ajay felt he was doing well at work but was not getting promoted. He asked his senior, \"What is one thing I could do better?\" The answer was that his updates were too late and too long. He started sending short daily updates, and six months later he was promoted.",
+acts:["Ask one person: \"What is one thing I could do better?\"","Listen fully. Do not explain or defend. Just say thank you.","Write down the feedback and choose one point to work on.","After some weeks, go back and ask if they see a change."],
+check:"Asked for or used feedback",reflect:"Whose honest opinion would help me most right now, and what will I ask them?",
+te:"మీ పని గురించి నిజాయితీగా చెప్పమని ఇతరులను అడగండి. విమర్శను కోపంగా కాదు, ఎదగడానికి సహాయంగా తీసుకోండి.",
+words:[["feedback","అభిప్రాయం, సూచన"],["honest","నిజాయితీగల"],["blind spot","మనకు కనిపించని లోపం"]]},
+{n:18,p:2,title:"Give before you ask",line:"Help others first. Good relationships open doors.",
+concept:"Success is rarely achieved alone. Jobs, ideas and opportunities usually come through people. The best way to build strong relationships is to be useful to others without keeping score: share what you know, introduce people, help a friend move house, celebrate other people's wins. People remember who helped them, and trust grows. When you need help one day, you will not be asking strangers.",
+story:"Pooja often shared useful job links and interview tips in her college WhatsApp group, expecting nothing back. Two years later, when her company closed, three old classmates sent her openings at their companies within a week. One of them became her new job.",
+acts:["Do one helpful thing for someone today without being asked.","Share a useful tip, link or contact with someone who needs it.","Message an old friend or teacher just to check how they are.","Congratulate someone on their success, sincerely."],
+check:"Helped someone today",reflect:"Who could I help this week with something I already know or have?",
+te:"ఏదైనా అడగడానికి ముందు ఇతరులకు సహాయం చేయండి. మీరు ఇచ్చే సహాయం నమ్మకాన్ని, మంచి సంబంధాలను పెంచుతుంది.",
+words:[["relationship","సంబంధం"],["opportunity","అవకాశం"],["sincerely","హృదయపూర్వకంగా"]]}
+];
+const RULES=[
+["Start very small.","Two minutes is enough at first. A habit must exist before it can grow."],
+["Attach it to something you already do.","\"After I brush my teeth, I will write my three thanks.\""],
+["Make it easy to see.","Keep the book on your pillow and your shoes by the door."],
+["Tick it every day.","Watching your streak grow makes you want to keep it going."],
+["If you miss a day, start again the next day.","Missing once is normal. Stopping is the only real problem."]
+];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const key=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const addDays=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const byN=n=>H.find(h=>h.n===n);
+let S={track:null,days:{},notes:{}};
+try{const j=JSON.parse(localStorage.getItem('h18')||'null');if(j&&typeof j==='object')S={track:Array.isArray(j.track)?j.track:null,days:j.days||{},notes:j.notes||{}}}catch(e){}
+const track=()=>(S.track||[4,7,13]).filter(byN);
+const saveLocal=()=>{try{localStorage.setItem('h18',JSON.stringify(S))}catch(e){}};
+const put=()=>saveLocal();
+const doneOn=(k,h)=>(S.days[k]||[]).includes(h);
+const streak=h=>{let d=new Date(),n=0;if(!doneOn(key(d),h))d=addDays(d,-1);while(doneOn(key(d),h)){n++;d=addDays(d,-1)}return n};
+const best=h=>{const ks=Object.keys(S.days).filter(k=>doneOn(k,h)).sort();let b=0,c=0,prev='';for(const k of ks){c=prev&&key(addDays(new Date(prev+'T00:00'),1))===k?c+1:1;if(c>b)b=c;prev=k}return b};
+let tt;const toast=m=>{const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,3200)};
+
+const sunArt=`<svg class="sunart" viewBox="0 0 300 300" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round">${Array.from({length:12},(_,i)=>{const a=i*Math.PI/6,c=Math.cos(a),s=Math.sin(a);return `<line x1="${150+c*92}" y1="${150+s*92}" x2="${150+c*130}" y2="${150+s*130}"/>`}).join('')}</g><circle cx="150" cy="150" r="72" fill="#fff"/></svg>`;
+
+function ring(done,total){const r=54,C=2*Math.PI*r,f=total?done/total:0;
+ return `<svg class="ring" viewBox="0 0 132 132" role="img" aria-label="${done} of ${total} habits done today"><circle cx="66" cy="66" r="${r}" fill="none" stroke="rgba(28,26,23,.18)" stroke-width="12"/><circle cx="66" cy="66" r="${r}" fill="none" stroke="#1c1a17" stroke-width="12" stroke-linecap="round" stroke-dasharray="${C*f} ${C}" transform="rotate(-90 66 66)"/><text x="66" y="68" text-anchor="middle">${done}/${total}</text><text class="s" x="66" y="90" text-anchor="middle">done today</text></svg>`}
+
+function viewToday(){
+ const now=new Date(),k=key(now),t=track(),done=t.filter(h=>doneOn(k,h)).length;
+ const hr=now.getHours(),greet=hr<12?'Good morning':hr<17?'Good afternoon':'Good evening';
+ const msg=!t.length?'Choose a habit in the book to start.':done===t.length?'All done for today. Well done!':done?'Nice progress. Keep going.':'Small steps today build a big life.';
+ const doy=Math.floor((now-new Date(now.getFullYear(),0,0))/864e5),rd=H[doy%18];
+ const week=Array.from({length:7},(_,i)=>{const d=addDays(now,i-6),kk=key(d),c=t.filter(h=>doneOn(kk,h)).length,p=t.length?Math.round(c/t.length*100):0;
+  return `<div class="${i===6?'now':''}"><i><b style="height:${p}%"></b></i>${d.toLocaleDateString('en-IN',{weekday:'short'})}</div>`}).join('');
+ return `<div class="band">${sunArt}<div class="wrap"><div class="hero"><div><p class="date">${esc(now.toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long'}))}</p><h1>${greet}</h1><p class="big">${msg}</p></div>${ring(done,t.length)}</div></div></div>
+ <div class="wrap"><section><h2>Today's habits</h2>
+ ${t.length?`<div class="list">${t.map(n=>{const h=byN(n),on=doneOn(k,n),s=streak(n);return `<button class="chk" data-t="${n}" aria-pressed="${on}"><span class="box"></span><span class="t"><b>${esc(h.title)}</b><br><small>${esc(h.check)}</small></span><span class="st">${s?`${s} day${s>1?'s':''}<span>streak</span>`:''}</span></button>`}).join('')}</div>`:`<div class="empty">You are not tracking any habits yet. Open the book and tap <b>Track this habit</b> on up to 6 chapters.</div>`}
+ <p class="row" style="margin-top:14px"><a class="btn" href="#book">Change my habits</a></p></section>
+ <section><h2>Last 7 days</h2><div class="week">${week}</div></section>
+ <section><a class="card dark" href="#habit-${rd.n}"><p class="muted" style="margin:0">Today's chapter to read · Habit ${rd.n}</p><h2 style="margin:6px 0">${esc(rd.title)}</h2><p style="margin:0">${esc(rd.line)}</p></a></section></div>`}
+
+function viewBook(){const t=track();
+ return `<div class="band">${sunArt}<div class="wrap"><p class="kicker">A pocket book in simple English, with Telugu help</p><h1>18 Habits for Success</h1><p class="big">Read one chapter a day. Choose three habits. Tick them every day.</p></div></div>
+ <div class="wrap"><section><h2>How habits grow</h2><ol class="steps">${RULES.map(r=>`<li><span><b>${r[0]}</b> ${esc(r[1])}</span></li>`).join('')}</ol>
+ <p class="muted" style="margin-top:12px">Start with three habits. When they feel automatic, usually after a few weeks, add one more. You can track up to six at a time. Teal numbers below are the habits you are tracking now.</p></section>
+ ${PARTS.map((p,i)=>`<div class="part"><h2>${esc(p)} <span>Habits ${i*6+1} to ${i*6+6}</span></h2>${H.filter(h=>h.p===i).map(h=>`<a class="ch" href="#habit-${h.n}"><span class="n${t.includes(h.n)?' trk':''}">${h.n}</span><div><b>${esc(h.title)}</b><small>${esc(h.line)}</small></div></a>`).join('')}</div>`).join('')}
+ <section></section></div>`}
+
+function viewHabit(n){const h=byN(n);if(!h)return viewBook();const on=track().includes(n),pv=byN(n-1),nx=byN(n+1);
+ return `<div class="chap"><div class="band">${sunArt}<div class="wrap"><p class="kicker"><a href="#book" style="color:inherit">Book</a> · Habit ${n} of 18 · ${esc(PARTS[h.p])}</p><h1>${esc(h.title)}</h1><p class="big">${esc(h.line)}</p>
+ <p class="row" style="margin-top:16px"><button class="btn ${on?'on':'solid'}" data-k="${n}" aria-pressed="${on}">${on?'Tracking this habit ✓':'Track this habit'}</button></p></div></div>
+ <div class="wrap">
+ <section><p class="lbl">The idea</p><p>${esc(h.concept)}</p></section>
+ <section style="padding-top:0"><p class="lbl">Example</p><div class="story"><p>${esc(h.story)}</p></div></section>
+ <section style="padding-top:0"><p class="lbl">Practise it</p><ol class="steps">${h.acts.map(a=>`<li><span>${esc(a)}</span></li>`).join('')}</ol>
+ <p class="muted" style="margin-top:12px">Daily tick: <b>${esc(h.check)}</b></p></section>
+ <section style="padding-top:0"><div class="te"><p class="lbl" lang="te">తెలుగులో సారాంశం</p><p lang="te" style="margin:0">${esc(h.te)}</p></div></section>
+ <section style="padding-top:0"><p class="lbl">New words</p><table class="words"><tbody>${h.words.map(w=>`<tr><td>${esc(w[0])}</td><td lang="te">${esc(w[1])}</td></tr>`).join('')}</tbody></table></section>
+ <section style="padding-top:0"><p class="lbl">Think and write</p><p><b>${esc(h.reflect)}</b></p><label for="note-${n}" class="muted">Write your answer. Writing in English is good practice.</label><textarea id="note-${n}" data-n="${n}" placeholder="Start writing here…">${esc(S.notes[n]||'')}</textarea><p class="saved" id="saved" aria-live="polite"></p></section>
+ <section style="padding-top:0"><div class="pn">${pv?`<a href="#habit-${pv.n}"><small class="muted">Previous</small><br><b>${esc(pv.title)}</b></a>`:'<span></span>'}${nx?`<a href="#habit-${nx.n}"><small class="muted">Next</small><br><b>${esc(nx.title)}</b></a>`:`<a href="#progress"><small class="muted">Finished the book</small><br><b>See my progress</b></a>`}</div></section>
+ </div></div>`}
+
+function viewProgress(){const now=new Date(),t=track();
+ const active=Object.keys(S.days).filter(k=>(S.days[k]||[]).length).length;
+ const ticks=Object.values(S.days).reduce((a,v)=>a+(v||[]).length,0);
+ const shown=[...new Set([...t,...Object.values(S.days).flat()])].filter(byN).sort((a,b)=>(t.includes(b)-t.includes(a))||a-b);
+ const bestAll=Math.max(0,...shown.map(best));
+ return `<div class="band">${sunArt}<div class="wrap"><h1>Your progress</h1><p class="big">Every tick is a vote for the person you are becoming.</p></div></div>
+ <div class="wrap"><section><div class="stats"><div><b>${active}</b><span>active days</span></div><div><b>${ticks}</b><span>habit ticks</span></div><div><b>${bestAll}</b><span>best streak</span></div></div></section>
+ <section style="padding-top:0"><h2>Last 4 weeks</h2><p class="muted">Each square is one day, oldest first. The outlined square is today.</p>
+ ${shown.length?shown.map(n=>{const h=byN(n),s=streak(n),cells=Array.from({length:28},(_,i)=>{const d=addDays(now,i-27),kk=key(d);return `<i class="${doneOn(kk,n)?'y':''}${i===27?' t':''}" title="${kk}"></i>`}).join('');
+  return `<div class="hab"><div class="row"><a href="#habit-${n}" style="color:inherit;text-decoration:none"><b>${n}. ${esc(h.title)}</b></a><span class="muted">${s} now · best ${best(n)}</span></div><div class="grid">${cells}</div></div>`}).join(''):'<div class="empty">No ticks yet. Tick a habit on the Today page and it will show here.</div>'}
+ </section></div>`}
+
+let last='';
+function render(fromSync){
+ const a=document.activeElement;if(fromSync&&a&&a.tagName==='TEXTAREA')return;
+ const r=(location.hash||'#today').slice(1);let html,nav='today';
+ const m=r.match(/^habit-(\d{1,2})$/);
+ if(m){html=viewHabit(+m[1]);nav='book'}else if(r==='book'){html=viewBook();nav='book'}else if(r==='progress'){html=viewProgress();nav='progress'}else html=viewToday();
+ $('#app').innerHTML=html;
+ for(const x of['today','book','progress'])$('#n-'+x).setAttribute('aria-current',x===nav?'page':'false');
+ if(!fromSync&&r!==last)scrollTo(0,0);last=r}
+
+$('#app').addEventListener('click',e=>{
+ const c=e.target.closest('[data-t]');if(c){const n=+c.dataset.t,k=key(new Date()),s=new Set(S.days[k]||[]);s.has(n)?s.delete(n):s.add(n);S.days[k]=[...s];put('d'+k,{k:'d'+k,h:S.days[k]});render();const b=document.querySelector(`[data-t="${n}"]`);b&&b.focus();if(s.size&&track().every(h=>s.has(h)))toast('All habits done today. Well done!');return}
+ const t=e.target.closest('[data-k]');if(t){const n=+t.dataset.k;let tr=[...track()];if(tr.includes(n))tr=tr.filter(x=>x!==n);else{if(tr.length>=6){toast('You can track up to 6 habits. Remove one first from its chapter.');return}tr.push(n)}S.track=tr;put('settings',{k:'settings',track:tr});render();toast(tr.includes(n)?'Added to your Today list.':'Removed from your Today list.')}
+});
+let nt;
+$('#app').addEventListener('input',e=>{const ta=e.target;if(ta.tagName!=='TEXTAREA')return;const n=ta.dataset.n;S.notes[n]=ta.value;saveLocal();const sv=$('#saved');sv&&(sv.textContent='Saving…');clearTimeout(nt);nt=setTimeout(()=>{put('n'+n,{k:'n'+n,t:S.notes[n]});const s2=$('#saved');s2&&(s2.textContent='Saved')},700)});
+addEventListener('hashchange',()=>render());
+render();
+
+}
+</script>
+</body>
+</html>
