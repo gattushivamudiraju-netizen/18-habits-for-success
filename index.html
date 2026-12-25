@@ -260,6 +260,8 @@ const TE=window.TE||{},TP=window.TE_PARTS||[],TR=window.TE_RULES||[];
 const lang=()=>S.lang||'both';
 const bi=(en,te)=>{const l=lang();if(l==='en'||!te)return esc(en);if(l==='te')return `<span lang="te">${esc(te)}</span>`;return `${esc(en)}<span class="tl" lang="te">${esc(te)}</span>`};
 const tf=(h,f)=>(TE[h.n]||{})[f];
+const T=(en,te)=>lang()==='te'?te:en;
+const loc=()=>lang()==='te'?'te-IN':'en-IN';
 let S={track:null,days:{},notes:{},lang:'both'};
 try{const j=JSON.parse(localStorage.getItem('h18')||'null');if(j&&typeof j==='object')S={track:Array.isArray(j.track)?j.track:null,days:j.days||{},notes:j.notes||{},lang:['en','te','both'].includes(j.lang)?j.lang:'both'}}catch(e){}
 const track=()=>(S.track||[4,7,13]).filter(byN);
@@ -273,41 +275,41 @@ let tt;const toast=m=>{const t=$('#toast');t.textContent=m;t.hidden=false;clearT
 const sunArt=`<svg class="sunart" viewBox="0 0 300 300" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round">${Array.from({length:12},(_,i)=>{const a=i*Math.PI/6,c=Math.cos(a),s=Math.sin(a);return `<line x1="${150+c*92}" y1="${150+s*92}" x2="${150+c*130}" y2="${150+s*130}"/>`}).join('')}</g><circle cx="150" cy="150" r="72" fill="#fff"/></svg>`;
 
 function ring(done,total){const r=54,C=2*Math.PI*r,f=total?done/total:0;
- return `<svg class="ring" viewBox="0 0 132 132" role="img" aria-label="${done} of ${total} habits done today"><circle cx="66" cy="66" r="${r}" fill="none" stroke="rgba(28,26,23,.18)" stroke-width="12"/><circle cx="66" cy="66" r="${r}" fill="none" stroke="#1c1a17" stroke-width="12" stroke-linecap="round" stroke-dasharray="${C*f} ${C}" transform="rotate(-90 66 66)"/><text x="66" y="68" text-anchor="middle">${done}/${total}</text><text class="s" x="66" y="90" text-anchor="middle">done today</text></svg>`}
+ return `<svg class="ring" viewBox="0 0 132 132" role="img" aria-label="${done} of ${total} habits done today"><circle cx="66" cy="66" r="${r}" fill="none" stroke="rgba(28,26,23,.18)" stroke-width="12"/><circle cx="66" cy="66" r="${r}" fill="none" stroke="#1c1a17" stroke-width="12" stroke-linecap="round" stroke-dasharray="${C*f} ${C}" transform="rotate(-90 66 66)"/><text x="66" y="68" text-anchor="middle">${done}/${total}</text><text class="s" x="66" y="90" text-anchor="middle">${T('done today','ఈరోజు పూర్తి')}</text></svg>`}
 
 function viewToday(){
  const now=new Date(),k=key(now),t=track(),done=t.filter(h=>doneOn(k,h)).length;
- const hr=now.getHours(),greet=hr<12?'Good morning':hr<17?'Good afternoon':'Good evening';
- const msg=!t.length?'Choose a habit in the book to start.':done===t.length?'All done for today. Well done!':done?'Nice progress. Keep going.':'Small steps today build a big life.';
+ const hr=now.getHours(),greet=hr<12?T('Good morning','శుభోదయం'):hr<17?T('Good afternoon','శుభ మధ్యాహ్నం'):T('Good evening','శుభ సాయంత్రం');
+ const msg=!t.length?T('Choose a habit in the book to start.','మొదలుపెట్టడానికి పుస్తకంలో ఒక అలవాటు ఎంచుకోండి.'):done===t.length?T('All done for today. Well done!','ఈరోజుకి అన్నీ పూర్తి. చాలా బాగుంది!'):done?T('Nice progress. Keep going.','మంచి ప్రగతి. కొనసాగించండి.'):T('Small steps today build a big life.','ఈరోజు చిన్న అడుగులు, రేపు పెద్ద జీవితం.');
  const doy=Math.floor((now-new Date(now.getFullYear(),0,0))/864e5),rd=H[doy%18];
  const week=Array.from({length:7},(_,i)=>{const d=addDays(now,i-6),kk=key(d),c=t.filter(h=>doneOn(kk,h)).length,p=t.length?Math.round(c/t.length*100):0;
-  return `<div class="${i===6?'now':''}"><i><b style="height:${p}%"></b></i>${d.toLocaleDateString('en-IN',{weekday:'short'})}</div>`}).join('');
- return `<div class="band">${sunArt}<div class="wrap"><div class="hero"><div><p class="date">${esc(now.toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long'}))}</p><h1>${greet}</h1><p class="big">${msg}</p></div>${ring(done,t.length)}</div></div></div>
- <div class="wrap"><section><h2>Today's habits</h2>
- ${t.length?`<div class="list">${t.map(n=>{const h=byN(n),on=doneOn(k,n),s=streak(n);return `<button class="chk" data-t="${n}" aria-pressed="${on}"><span class="box"></span><span class="t"><b>${bi(h.title,tf(h,'title'))}</b><br><small>${bi(h.check,tf(h,'check'))}</small></span><span class="st">${s?`${s} day${s>1?'s':''}<span>streak</span>`:''}</span></button>`}).join('')}</div>`:`<div class="empty">You are not tracking any habits yet. Open the book and tap <b>Track this habit</b> on up to 6 chapters.</div>`}
- <p class="row" style="margin-top:14px"><a class="btn" href="#book">Change my habits</a></p></section>
- <section><h2>Last 7 days</h2><div class="week">${week}</div></section>
- <section><a class="card dark" href="#habit-${rd.n}"><p class="muted" style="margin:0">Today's chapter to read · Habit ${rd.n}</p><h2 style="margin:6px 0">${bi(rd.title,tf(rd,'title'))}</h2><p style="margin:0">${bi(rd.line,tf(rd,'line'))}</p></a></section></div>`}
+  return `<div class="${i===6?'now':''}"><i><b style="height:${p}%"></b></i>${d.toLocaleDateString(loc(),{weekday:'short'})}</div>`}).join('');
+ return `<div class="band">${sunArt}<div class="wrap"><div class="hero"><div><p class="date">${esc(now.toLocaleDateString(loc(),{weekday:'long',day:'numeric',month:'long'}))}</p><h1>${greet}</h1><p class="big">${msg}</p></div>${ring(done,t.length)}</div></div></div>
+ <div class="wrap"><section><h2>${T("Today's habits",'ఈరోజు అలవాట్లు')}</h2>
+ ${t.length?`<div class="list">${t.map(n=>{const h=byN(n),on=doneOn(k,n),s=streak(n);return `<button class="chk" data-t="${n}" aria-pressed="${on}"><span class="box"></span><span class="t"><b>${bi(h.title,tf(h,'title'))}</b><br><small>${bi(h.check,tf(h,'check'))}</small></span><span class="st">${s?(lang()==='te'?`${s} రోజులు<span>streak</span>`:`${s} day${s>1?'s':''}<span>streak</span>`):''}</span></button>`}).join('')}</div>`:`<div class="empty">${T('You are not tracking any habits yet. Open the book and tap <b>Track this habit</b> on up to 6 chapters.','మీరు ఇంకా ఏ అలవాటూ ట్రాక్ చేయడం లేదు. పుస్తకం తెరిచి, 6 అధ్యాయాల వరకు <b>ఈ అలవాటు ట్రాక్ చేయండి</b> నొక్కండి.')}</div>`}
+ <p class="row" style="margin-top:14px"><a class="btn" href="#book">${T('Change my habits','నా అలవాట్లు మార్చండి')}</a></p></section>
+ <section><h2>${T('Last 7 days','గత 7 రోజులు')}</h2><div class="week">${week}</div></section>
+ <section><a class="card dark" href="#habit-${rd.n}"><p class="muted" style="margin:0">${T("Today's chapter to read · Habit ",'ఈరోజు చదవాల్సిన అధ్యాయం · అలవాటు ')}${rd.n}</p><h2 style="margin:6px 0">${bi(rd.title,tf(rd,'title'))}</h2><p style="margin:0">${bi(rd.line,tf(rd,'line'))}</p></a></section></div>`}
 
 function viewBook(){const t=track();
- return `<div class="band">${sunArt}<div class="wrap"><p class="kicker">A pocket book in simple English, with Telugu help</p><h1>18 Habits for Success</h1><p class="big">Read one chapter a day. Choose three habits. Tick them every day.</p></div></div>
- <div class="wrap"><section><h2>How habits grow</h2><ol class="steps">${RULES.map((r,i)=>{const t=TR[i]||[],l=lang();return l==='te'?`<li><span lang="te"><b>${esc(t[0])}</b> ${esc(t[1])}</span></li>`:`<li><span><b>${r[0]}</b> ${esc(r[1])}${l==='both'&&t[0]?`<span class="tl" lang="te"><b>${esc(t[0])}</b> ${esc(t[1])}</span>`:''}</span></li>`}).join('')}</ol>
- <p class="muted" style="margin-top:12px">Start with three habits. When they feel automatic, usually after a few weeks, add one more. You can track up to six at a time. Teal numbers below are the habits you are tracking now.</p></section>
- ${PARTS.map((p,i)=>`<div class="part"><h2><span>${bi(p,TP[i])}</span> <span class="hn">Habits ${i*6+1} to ${i*6+6}</span></h2>${H.filter(h=>h.p===i).map(h=>`<a class="ch" href="#habit-${h.n}"><span class="n${t.includes(h.n)?' trk':''}">${h.n}</span><div><b>${bi(h.title,tf(h,'title'))}</b><small>${bi(h.line,tf(h,'line'))}</small></div></a>`).join('')}</div>`).join('')}
+ return `<div class="band">${sunArt}<div class="wrap"><p class="kicker">${T('A pocket book in simple English, with Telugu help','సులభమైన ఇంగ్లీష్, తెలుగులో ఒక చిన్న పుస్తకం')}</p><h1>${T('18 Habits for Success','విజయానికి 18 అలవాట్లు')}</h1><p class="big">${T('Read one chapter a day. Choose three habits. Tick them every day.','రోజుకి ఒక అధ్యాయం చదవండి. మూడు అలవాట్లు ఎంచుకోండి. రోజూ టిక్ చేయండి.')}</p></div></div>
+ <div class="wrap"><section><h2>${T('How habits grow','అలవాట్లు ఎలా పెరుగుతాయి')}</h2><ol class="steps">${RULES.map((r,i)=>{const t=TR[i]||[],l=lang();return l==='te'?`<li><span lang="te"><b>${esc(t[0])}</b> ${esc(t[1])}</span></li>`:`<li><span><b>${r[0]}</b> ${esc(r[1])}${l==='both'&&t[0]?`<span class="tl" lang="te"><b>${esc(t[0])}</b> ${esc(t[1])}</span>`:''}</span></li>`}).join('')}</ol>
+ <p class="muted" style="margin-top:12px">${T('Start with three habits. When they feel automatic, usually after a few weeks, add one more. You can track up to six at a time. Teal numbers below are the habits you are tracking now.','మూడు అలవాట్లతో మొదలుపెట్టండి. అవి సహజంగా అయిపోయాక, సాధారణంగా కొన్ని వారాల తర్వాత, ఇంకొకటి జోడించండి. ఒకేసారి ఆరు వరకు ట్రాక్ చేయొచ్చు. కింద teal రంగు సంఖ్యలు మీరు ఇప్పుడు ట్రాక్ చేస్తున్న అలవాట్లు.')}</p></section>
+ ${PARTS.map((p,i)=>`<div class="part"><h2><span>${bi(p,TP[i])}</span> <span class="hn">${T(`Habits ${i*6+1} to ${i*6+6}`,`అలవాట్లు ${i*6+1} నుంచి ${i*6+6}`)}</span></h2>${H.filter(h=>h.p===i).map(h=>`<a class="ch" href="#habit-${h.n}"><span class="n${t.includes(h.n)?' trk':''}">${h.n}</span><div><b>${bi(h.title,tf(h,'title'))}</b><small>${bi(h.line,tf(h,'line'))}</small></div></a>`).join('')}</div>`).join('')}
  <section></section></div>`}
 
 function viewHabit(n){const h=byN(n);if(!h)return viewBook();const on=track().includes(n),pv=byN(n-1),nx=byN(n+1);
- return `<div class="chap"><div class="band">${sunArt}<div class="wrap"><p class="kicker"><a href="#book" style="color:inherit">Book</a> · Habit ${n} of 18 · ${esc(PARTS[h.p])}</p><h1>${bi(h.title,tf(h,'title'))}</h1><p class="big">${bi(h.line,tf(h,'line'))}</p>
- <p class="row" style="margin-top:16px"><button class="btn ${on?'on':'solid'}" data-k="${n}" aria-pressed="${on}">${on?'Tracking this habit ✓':'Track this habit'}</button></p></div></div>
+ return `<div class="chap"><div class="band">${sunArt}<div class="wrap"><p class="kicker"><a href="#book" style="color:inherit">${T('Book','పుస్తకం')}</a> · ${T(`Habit ${n} of 18`,`అలవాటు ${n} / 18`)} · ${bi(PARTS[h.p],TP[h.p])}</p><h1>${bi(h.title,tf(h,'title'))}</h1><p class="big">${bi(h.line,tf(h,'line'))}</p>
+ <p class="row" style="margin-top:16px"><button class="btn ${on?'on':'solid'}" data-k="${n}" aria-pressed="${on}">${on?T('Tracking this habit ✓','ఈ అలవాటు ట్రాక్ అవుతోంది ✓'):T('Track this habit','ఈ అలవాటు ట్రాక్ చేయండి')}</button></p></div></div>
  <div class="wrap">
- <section><p class="lbl">The idea · ఆలోచన</p><p>${bi(h.concept,tf(h,'concept'))}</p></section>
- <section style="padding-top:0"><p class="lbl">Example · ఉదాహరణ</p><div class="story"><p>${bi(h.story,tf(h,'story'))}</p></div></section>
- <section style="padding-top:0"><p class="lbl">Practise it · సాధన చేయండి</p><ol class="steps">${h.acts.map((a,i)=>`<li><span>${bi(a,(tf(h,'acts')||[])[i])}</span></li>`).join('')}</ol>
- <p class="muted" style="margin-top:12px">Daily tick: <b>${bi(h.check,tf(h,'check'))}</b></p></section>
+ <section><p class="lbl">${T('The idea · ఆలోచన','ఆలోచన')}</p><p>${bi(h.concept,tf(h,'concept'))}</p></section>
+ <section style="padding-top:0"><p class="lbl">${T('Example · ఉదాహరణ','ఉదాహరణ')}</p><div class="story"><p>${bi(h.story,tf(h,'story'))}</p></div></section>
+ <section style="padding-top:0"><p class="lbl">${T('Practise it · సాధన చేయండి','సాధన చేయండి')}</p><ol class="steps">${h.acts.map((a,i)=>`<li><span>${bi(a,(tf(h,'acts')||[])[i])}</span></li>`).join('')}</ol>
+ <p class="muted" style="margin-top:12px">${T('Daily tick:','రోజువారీ టిక్:')} <b>${bi(h.check,tf(h,'check'))}</b></p></section>
  ${lang()!=='en'?'':`<section style="padding-top:0"><div class="te"><p class="lbl" lang="te">తెలుగులో సారాంశం</p><p lang="te" style="margin:0">${esc(h.te)}</p></div></section>`}
- <section style="padding-top:0"><p class="lbl">New words</p><table class="words"><tbody>${h.words.map(w=>`<tr><td>${esc(w[0])}</td><td lang="te">${esc(w[1])}</td></tr>`).join('')}</tbody></table></section>
- <section style="padding-top:0"><p class="lbl">Think and write · ఆలోచించి రాయండి</p><p><b>${bi(h.reflect,tf(h,'reflect'))}</b></p><label for="note-${n}" class="muted">Write your answer. Writing in English is good practice.</label><textarea id="note-${n}" data-n="${n}" placeholder="Start writing here…">${esc(S.notes[n]||'')}</textarea><p class="saved" id="saved" aria-live="polite"></p></section>
- <section style="padding-top:0"><div class="pn">${pv?`<a href="#habit-${pv.n}"><small class="muted">Previous</small><br><b>${esc(pv.title)}</b></a>`:'<span></span>'}${nx?`<a href="#habit-${nx.n}"><small class="muted">Next</small><br><b>${esc(nx.title)}</b></a>`:`<a href="#progress"><small class="muted">Finished the book</small><br><b>See my progress</b></a>`}</div></section>
+ <section style="padding-top:0"><p class="lbl">${T('New words','కొత్త పదాలు')}</p><table class="words"><tbody>${h.words.map(w=>`<tr><td>${esc(w[0])}</td><td lang="te">${esc(w[1])}</td></tr>`).join('')}</tbody></table></section>
+ <section style="padding-top:0"><p class="lbl">${T('Think and write · ఆలోచించి రాయండి','ఆలోచించి రాయండి')}</p><p><b>${bi(h.reflect,tf(h,'reflect'))}</b></p><label for="note-${n}" class="muted">${T('Write your answer. Writing in English is good practice.','మీ జవాబు రాయండి. ఇంగ్లీష్‌లో రాస్తే మంచి సాధన.')}</label><textarea id="note-${n}" data-n="${n}" placeholder="${T('Start writing here…','ఇక్కడ రాయడం మొదలుపెట్టండి…')}">${esc(S.notes[n]||'')}</textarea><p class="saved" id="saved" aria-live="polite"></p></section>
+ <section style="padding-top:0"><div class="pn">${pv?`<a href="#habit-${pv.n}"><small class="muted">${T('Previous','మునుపటిది')}</small><br><b>${bi(pv.title,tf(pv,'title'))}</b></a>`:'<span></span>'}${nx?`<a href="#habit-${nx.n}"><small class="muted">${T('Next','తర్వాతది')}</small><br><b>${bi(nx.title,tf(nx,'title'))}</b></a>`:`<a href="#progress"><small class="muted">${T('Finished the book','పుస్తకం పూర్తయింది')}</small><br><b>${T('See my progress','నా ప్రగతి చూడండి')}</b></a>`}</div></section>
  </div></div>`}
 
 function viewProgress(){const now=new Date(),t=track();
@@ -315,11 +317,11 @@ function viewProgress(){const now=new Date(),t=track();
  const ticks=Object.values(S.days).reduce((a,v)=>a+(v||[]).length,0);
  const shown=[...new Set([...t,...Object.values(S.days).flat()])].filter(byN).sort((a,b)=>(t.includes(b)-t.includes(a))||a-b);
  const bestAll=Math.max(0,...shown.map(best));
- return `<div class="band">${sunArt}<div class="wrap"><h1>Your progress</h1><p class="big">Every tick is a vote for the person you are becoming.</p></div></div>
- <div class="wrap"><section><div class="stats"><div><b>${active}</b><span>active days</span></div><div><b>${ticks}</b><span>habit ticks</span></div><div><b>${bestAll}</b><span>best streak</span></div></div></section>
- <section style="padding-top:0"><h2>Last 4 weeks</h2><p class="muted">Each square is one day, oldest first. The outlined square is today.</p>
+ return `<div class="band">${sunArt}<div class="wrap"><h1>${T('Your progress','మీ ప్రగతి')}</h1><p class="big">${T('Every tick is a vote for the person you are becoming.','ప్రతి టిక్, మీరు కాబోయే వ్యక్తికి వేసే ఒక ఓటు.')}</p></div></div>
+ <div class="wrap"><section><div class="stats"><div><b>${active}</b><span>${T('active days','చురుకైన రోజులు')}</span></div><div><b>${ticks}</b><span>${T('habit ticks','అలవాటు టిక్‌లు')}</span></div><div><b>${bestAll}</b><span>${T('best streak','అత్యుత్తమ streak')}</span></div></div></section>
+ <section style="padding-top:0"><h2>${T('Last 4 weeks','గత 4 వారాలు')}</h2><p class="muted">${T('Each square is one day, oldest first. The outlined square is today.','ప్రతి చతురస్రం ఒక రోజు, పాతది ముందు. అంచు ఉన్నది ఈరోజు.')}</p>
  ${shown.length?shown.map(n=>{const h=byN(n),s=streak(n),cells=Array.from({length:28},(_,i)=>{const d=addDays(now,i-27),kk=key(d);return `<i class="${doneOn(kk,n)?'y':''}${i===27?' t':''}" title="${kk}"></i>`}).join('');
-  return `<div class="hab"><div class="row"><a href="#habit-${n}" style="color:inherit;text-decoration:none"><b>${n}. ${bi(h.title,tf(h,'title'))}</b></a><span class="muted">${s} now · best ${best(n)}</span></div><div class="grid">${cells}</div></div>`}).join(''):'<div class="empty">No ticks yet. Tick a habit on the Today page and it will show here.</div>'}
+  return `<div class="hab"><div class="row"><a href="#habit-${n}" style="color:inherit;text-decoration:none"><b>${n}. ${bi(h.title,tf(h,'title'))}</b></a><span class="muted">${T(`${s} now · best ${best(n)}`,`ఇప్పుడు ${s} · అత్యుత్తమ ${best(n)}`)}</span></div><div class="grid">${cells}</div></div>`}).join(''):`<div class="empty">${T('No ticks yet. Tick a habit on the Today page and it will show here.','ఇంకా టిక్‌లు లేవు. ఈరోజు పేజీలో ఒక అలవాటు టిక్ చేస్తే ఇక్కడ కనిపిస్తుంది.')}</div>`}
  </section></div>`}
 
 let last='';
@@ -330,14 +332,16 @@ function render(fromSync){
  if(m){html=viewHabit(+m[1]);nav='book'}else if(r==='book'){html=viewBook();nav='book'}else if(r==='progress'){html=viewProgress();nav='progress'}else html=viewToday();
  $('#app').innerHTML=html;
  for(const x of['today','book','progress'])$('#n-'+x).setAttribute('aria-current',x===nav?'page':'false');
+ $('#n-today').textContent=T('Today','ఈరోజు');$('#n-book').textContent=T('Book','పుస్తకం');$('#n-progress').textContent=T('Progress','ప్రగతి');
+ document.documentElement.lang=lang()==='te'?'te':'en';
  if(!fromSync&&r!==last)scrollTo(0,0);last=r}
 
 $('#app').addEventListener('click',e=>{
- const c=e.target.closest('[data-t]');if(c){const n=+c.dataset.t,k=key(new Date()),s=new Set(S.days[k]||[]);s.has(n)?s.delete(n):s.add(n);S.days[k]=[...s];put('d'+k,{k:'d'+k,h:S.days[k]});render();const b=document.querySelector(`[data-t="${n}"]`);b&&b.focus();if(s.size&&track().every(h=>s.has(h)))toast('All habits done today. Well done!');return}
- const t=e.target.closest('[data-k]');if(t){const n=+t.dataset.k;let tr=[...track()];if(tr.includes(n))tr=tr.filter(x=>x!==n);else{if(tr.length>=6){toast('You can track up to 6 habits. Remove one first from its chapter.');return}tr.push(n)}S.track=tr;put('settings',{k:'settings',track:tr});render();toast(tr.includes(n)?'Added to your Today list.':'Removed from your Today list.')}
+ const c=e.target.closest('[data-t]');if(c){const n=+c.dataset.t,k=key(new Date()),s=new Set(S.days[k]||[]);s.has(n)?s.delete(n):s.add(n);S.days[k]=[...s];put('d'+k,{k:'d'+k,h:S.days[k]});render();const b=document.querySelector(`[data-t="${n}"]`);b&&b.focus();if(s.size&&track().every(h=>s.has(h)))toast(T('All habits done today. Well done!','ఈరోజు అలవాట్లన్నీ పూర్తి. చాలా బాగుంది!'));return}
+ const t=e.target.closest('[data-k]');if(t){const n=+t.dataset.k;let tr=[...track()];if(tr.includes(n))tr=tr.filter(x=>x!==n);else{if(tr.length>=6){toast(T('You can track up to 6 habits. Remove one first from its chapter.','6 అలవాట్ల వరకే ట్రాక్ చేయొచ్చు. ముందు ఒకదాన్ని దాని అధ్యాయం నుంచి తీసేయండి.'));return}tr.push(n)}S.track=tr;put('settings',{k:'settings',track:tr});render();toast(tr.includes(n)?T('Added to your Today list.','మీ ఈరోజు లిస్ట్‌లో చేర్చాం.'):T('Removed from your Today list.','మీ ఈరోజు లిస్ట్ నుంచి తీసేశాం.'))}
 });
 let nt;
-$('#app').addEventListener('input',e=>{const ta=e.target;if(ta.tagName!=='TEXTAREA')return;const n=ta.dataset.n;S.notes[n]=ta.value;saveLocal();const sv=$('#saved');sv&&(sv.textContent='Saving…');clearTimeout(nt);nt=setTimeout(()=>{put('n'+n,{k:'n'+n,t:S.notes[n]});const s2=$('#saved');s2&&(s2.textContent='Saved')},700)});
+$('#app').addEventListener('input',e=>{const ta=e.target;if(ta.tagName!=='TEXTAREA')return;const n=ta.dataset.n;S.notes[n]=ta.value;saveLocal();const sv=$('#saved');sv&&(sv.textContent=T('Saving…','సేవ్ అవుతోంది…'));clearTimeout(nt);nt=setTimeout(()=>{put('n'+n,{k:'n'+n,t:S.notes[n]});const s2=$('#saved');s2&&(s2.textContent=T('Saved','సేవ్ అయింది'))},700)});
 addEventListener('hashchange',()=>render());
 const LS=$('#lang');LS.value=lang();LS.addEventListener('change',()=>{S.lang=LS.value;saveLocal();render(true)});
 render();
